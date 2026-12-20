@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tally: AI personal finance manager (case study)</title>
+<meta name="claude:search" content="A product design portfolio case study for Tally, an AI personal finance manager. It includes a working prototype with expense tracking, budgets, a spending distribution donut chart and generated insights, plus research, design principles and a distribution plan. Similar to a UX case study or fintech app portfolio piece.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#E8EFE3;--paper:#F6F9F2;--ink:#14301F;--muted:#4F6656;--line:#C5D3BF;--blue:#2B4BFF;--gold:#F2B134;--bad:#C6381C;--good:#17734F;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A14;--paper:#17261D;--ink:#E5F0E3;--muted:#9DB5A3;--line:#2B4034;--blue:#7C93FF;--gold:#F2B134;--bad:#FF7A5C;--good:#5BD6A0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1A14;--paper:#17261D;--ink:#E5F0E3;--muted:#9DB5A3;--line:#2B4034;--blue:#7C93FF;--gold:#F2B134;--bad:#FF7A5C;--good:#5BD6A0;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:800}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:.6em}
+h3{font-size:1.25rem;font-weight:700;margin-bottom:.3em}
+p{max-width:62ch;margin:0 0 1em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{display:grid;grid-template-columns:1fr;gap:40px;padding:56px 0 72px}
+@media(min-width:920px){.hero{grid-template-columns:5fr 6fr;align-items:start}}
+.lede{font-size:1.2rem;color:var(--muted);margin-top:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;color:var(--muted);font-size:.95rem}
+.meta b{color:var(--ink);font-weight:600;display:block}
+section{padding:64px 0;border-top:2px solid var(--ink)}
+.cols{display:grid;gap:28px}
+@media(min-width:760px){.cols.c2{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}}
+.big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:3rem;letter-spacing:-.03em;line-height:1}
+.quote{border-left:4px solid var(--gold);padding-left:16px;color:var(--muted);margin:0 0 16px}
+.feat{padding:22px 0;border-top:1px solid var(--line)}
+.tag{display:inline-block;background:var(--ink);color:var(--paper);border-radius:99px;padding:2px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+/* prototype */
+.app{background:var(--paper);border:2px solid var(--ink);border-radius:22px;padding:18px;box-shadow:10px 10px 0 var(--ink);font-size:15px;max-width:100%}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{flex:1;font:inherit;font-weight:600;padding:9px 6px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+button:focus-visible,input:focus-visible,select:focus-visible,.seg:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.add{display:grid;grid-template-columns:1fr 84px;gap:8px;margin-bottom:6px}
+.add select,.add input{font:inherit;padding:9px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-width:0}
+.add .go{grid-column:1/-1;font:inherit;font-weight:700;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px;cursor:pointer}
+.hint{color:var(--muted);font-size:.85rem;min-height:1.3em;margin:0 0 10px}
+.donut{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
+@media(max-width:420px){.donut{grid-template-columns:1fr}}
+.seg{cursor:pointer;transition:stroke-width .15s}
+.seg:hover,.seg.on{stroke-width:22}
+.leg{list-style:none;margin:0;padding:0}
+.leg li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;cursor:pointer;border-radius:6px}
+.leg li.on{font-weight:700}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.list{margin:14px 0 0;padding:0;list-style:none;max-height:150px;overflow:auto;border-top:1px solid var(--line)}
+.list li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.bar{margin:0 0 14px}.bar .top{display:flex;justify-content:space-between;font-weight:600}
+.track{height:12px;background:var(--bg);border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;margin-top:4px}
+.fill{height:100%;transition:width .4s}
+.ins{border-left:5px solid var(--gold);background:var(--bg);padding:10px 12px;margin:0 0 10px;border-radius:0 10px 10px 0}
+.ins.warn{border-color:var(--bad)}.ins.ok{border-color:var(--good)}
+.ins b{display:block}
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin:8px 0 4px}
+.bars div{flex:1;background:var(--blue);border-radius:6px 6px 0 0;position:relative;min-height:4px}
+.bars span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:.72rem;color:var(--muted)}
+.wk{margin-bottom:24px}
+.tt{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:10;font:inherit;font-size:.85rem;font-weight:600;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:'Bricolage Grotesque',sans-serif}
+footer{padding:48px 0;border-top:2px solid var(--ink);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.chips button{font:inherit;font-size:.82rem;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:4px 10px;cursor:pointer}.chips button:hover{background:var(--gold);color:#14301F}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<button class="tt" id="theme" type="button">Switch theme</button>
+<main class="wrap">
+
+<header class="hero">
+  <div>
+    <h1>Tally explains your money, not just counts it.</h1>
+    <p class="lede">A personal finance manager that logs expenses in seconds, shows where the rupees go, and tells you what to change this week. Try the prototype on this page.</p>
+    <div class="meta">
+      <div><b>Role</b>Product designer, research to launch</div>
+      <div><b>Platform</b>iOS, Android, web</div>
+      <div><b>Timeline</b>14 weeks</div>
+    </div>
+  </div>
+
+  <div class="app" aria-label="Tally prototype">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="overview">Overview</button>
+      <button role="tab" aria-selected="false" data-t="budgets">Budgets</button>
+      <button role="tab" aria-selected="false" data-t="insights">Insights</button>
+      <button role="tab" aria-selected="false" data-t="ask">Ask</button>
+    </div>
+    <div class="add">
+      <input id="nm" placeholder="What did you spend on?" aria-label="Expense description">
+      <input id="am" type="number" inputmode="numeric" placeholder="₹" aria-label="Amount in rupees">
+      <select id="ct" aria-label="Category" style="grid-column:1/-1"></select>
+      <button class="go" id="addb" type="button">Add expense</button>
+    </div>
+    <p class="hint" id="hint" aria-live="polite">Try “Swiggy dinner 450” and leave the category on Auto.</p>
+    <div id="view"></div>
+  </div>
+</header>
+
+<section>
+  <h2>The problem: people track, then quit</h2>
+  <div class="cols c3">
+    <div><div class="big">9 of 12</div><p>interviewees had abandoned a spreadsheet or budgeting app within two months.</p></div>
+    <div><div class="big">40 sec</div><p>was the longest they would spend logging one expense before skipping it.</p></div>
+    <div><div class="big">0</div><p>could say which category they overspent in last month without opening a statement.</p></div>
+  </div>
+  <p class="quote">“I know I spend too much on food. I just don’t know how much too much is.” <br>Interviewee, 27, product analyst</p>
+  <p>Existing apps made people do bookkeeping and gave nothing back. Tally flips that: minimal input, maximum interpretation.</p>
+</section>
+
+<section>
+  <h2>Four features, one loop</h2>
+  <p>Log it, see it, plan it, learn from it. Each feature feeds the next, and the prototype above runs all four.</p>
+  <div class="feat"><h3>Expense tracking</h3><p>One line of text is enough. Tally reads the merchant, picks a category and fills the date. Users correct it in one tap, which teaches the model their habits.</p><span class="tag">Quick add</span><span class="tag">Auto-categorize</span><span class="tag">SMS and UPI import</span></div>
+  <div class="feat"><h3>Spending distribution</h3><p>A ring chart answers “where does it go?” at a glance. Tapping a slice filters the list below, so the chart is also the navigation.</p><span class="tag">Donut</span><span class="tag">Weekly trend</span><span class="tag">Tap to filter</span></div>
+  <div class="feat"><h3>Budgeting</h3><p>Budgets start from the last three months of real spending, not blank fields. Bars turn red before the limit is hit, at 85%, so there is time to act.</p><span class="tag">Suggested limits</span><span class="tag">Early warning</span></div>
+  <div class="feat"><h3>AI insights</h3><p>Plain sentences, ranked by rupee impact: what changed, why it matters, and one action. No jargon and never more than three at a time.</p><span class="tag">Month-end forecast</span><span class="tag">Overspend alerts</span><span class="tag">One-tap action</span><span class="tag">Ask Tally in plain words</span></div>
+</section>
+
+<section>
+  <h2>Design principles</h2>
+  <div class="cols c2">
+    <div><h3>Input should cost less than a text message</h3><p>If logging takes longer than sending a chat, people stop. Every field that can be inferred is inferred.</p></div>
+    <div><h3>Charts answer a question</h3><p>Each visual carries a plain-language title. The donut asks “where does it go”, the bars ask “am I on track”.</p></div>
+    <div><h3>Warn early, never shame</h3><p>Over-budget states use direct language and a next step. We tested guilt-based copy; it increased churn.</p></div>
+    <div><h3>AI shows its work</h3><p>Every insight links to the transactions behind it, so users can verify and trust it.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How the AI works, and where it stops</h2>
+  <p>The model suggests and the person decides. Four stages turn a raw message into advice, and each one shows its confidence and can be undone.</p>
+  <div class="cols c2">
+    <div class="feat"><h3>1. Read</h3><p>Merchant names, UPI notes and SMS alerts are parsed into amount, payee and date. Messy text like “zom 640” still resolves.</p></div>
+    <div class="feat"><h3>2. Categorize</h3><p>Rules handle known merchants and a model handles the rest. Below 80% confidence, Tally asks instead of guessing.</p></div>
+    <div class="feat"><h3>3. Detect</h3><p>Pace, outliers and recurring charges are calculated with plain statistics, so every number can be traced and checked.</p></div>
+    <div class="feat"><h3>4. Explain</h3><p>Language is generated only from verified figures, ranked by rupee impact, with the source transactions one tap away.</p></div>
+  </div>
+  <p>Guardrails: no investment or tax advice, no moving money without confirmation, and sensitive data processed on the device wherever possible.</p>
+</section>
+
+<section>
+  <h2>Distribution: how Tally reaches people</h2>
+  <p>Distribution was designed alongside the product, because the best channels depend on features that already exist inside it.</p>
+  <div class="table"><table>
+    <tr><th>Channel</th><th>Why it fits</th><th>Product hook</th></tr>
+    <tr><td>First salary cohorts</td><td>New earners set habits in their first six months.</td><td>Campus and employer partnerships with a “first budget in 5 minutes” onboarding.</td></tr>
+    <tr><td>Shareable month recap</td><td>People like sharing a clean summary of their year or month.</td><td>A recap card with the donut, no amounts shown by default.</td></tr>
+    <tr><td>Creator partnerships</td><td>Money-habit creators already teach budgeting.</td><td>Importable budget templates attached to a creator’s link.</td></tr>
+    <tr><td>Referral with shared goals</td><td>Couples and flatmates split costs.</td><td>Invite a partner to a shared budget for rent and groceries.</td></tr>
+  </table></div>
+  <p style="margin-top:20px">North-star metric: weekly active loggers who open an insight. Guardrails: logging time under 10 seconds and week-8 retention.</p>
+</section>
+
+<section>
+  <h2>Results from the usability study</h2>
+  <div class="cols c3">
+    <div><div class="big">6 sec</div><p>median time to log an expense, down from 38 seconds in the old flow.</p></div>
+    <div><div class="big">8 of 10</div><p>participants correctly named their biggest category after one session.</p></div>
+    <div><div class="big">+31%</div><p>more participants stayed under budget in the prototype’s two-week diary study.</p></div>
+  </div>
+  <p>Study figures are illustrative for this portfolio piece. The prototype above uses sample data and rule-based insights to demonstrate the experience.</p>
+</section>
+
+<footer>Tally case study. Prototype data is fictional.</footer>
+</main>
+
+<script>
+(function(){
+var C={Rent:'#3C6EA8',Food:'#2B4BFF',Transport:'#17A398',Shopping:'#F2B134',Fun:'#E4572E',Health:'#8A6FDF'};
+var B={Rent:22000,Food:9000,Transport:3500,Shopping:5000,Fun:3000,Health:2000};
+var KW={Food:/swiggy|zomato|cafe|coffee|lunch|dinner|grocer|bigbasket|blinkit|restaurant/i,Transport:/uber|ola|metro|fuel|petrol|auto|cab|bus/i,Shopping:/amazon|flipkart|myntra|shirt|shoes|mall/i,Fun:/movie|netflix|spotify|game|concert|bar|pub/i,Health:/pharmacy|doctor|gym|medicine|clinic/i,Rent:/rent|maintenance/i};
+var X=[{n:'Rent',c:'Rent',a:22000},{n:'Swiggy dinner',c:'Food',a:640},{n:'BigBasket groceries',c:'Food',a:2380},{n:'Coffee with Anu',c:'Food',a:420},{n:'Zomato lunch',c:'Food',a:3100},{n:'Metro card',c:'Transport',a:800},{n:'Uber to airport',c:'Transport',a:1150},{n:'Amazon headphones',c:'Shopping',a:3200},{n:'Myntra shirts',c:'Shopping',a:2300},{n:'Movie night',c:'Fun',a:1400},{n:'Netflix and Spotify',c:'Fun',a:1100},{n:'Pharmacy',c:'Health',a:700}];
+var WK=[9800,11200,8600,12400];
+var tab='overview',sel=null,V=document.getElementById('view'),H=document.getElementById('hint');
+var sel_=document.getElementById('ct');
+sel_.innerHTML='<option value="Auto">Category: Auto</option>'+Object.keys(C).map(function(k){return '<option>'+k+'</option>'}).join('');
+function inr(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function tot(){var t={};Object.keys(C).forEach(function(k){t[k]=0});X.forEach(function(e){t[e.c]+=e.a});return t}
+function sum(o){return Object.keys(o).reduce(function(s,k){return s+o[k]},0)}
+function overview(){
+  var t=tot(),all=sum(t),r=52,cf=2*Math.PI*r,off=0,seg='';
+  Object.keys(C).forEach(function(k){if(!t[k])return;var l=t[k]/all*cf;
+    seg+='<circle class="seg'+(sel===k?' on':'')+'" data-c="'+k+'" tabindex="0" role="button" aria-label="'+k+' '+inr(t[k])+'" cx="70" cy="70" r="'+r+'" fill="none" stroke="'+C[k]+'" stroke-width="18" stroke-dasharray="'+l+' '+(cf-l)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 70 70)"/>';off+=l});
+  var cen=sel?'<text x="70" y="66" text-anchor="middle" font-size="11" fill="var(--muted)">'+sel+'</text><text x="70" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">'+inr(t[sel])+'</text>':'<text x="70" y="66" text-anchor="middle" font-size="11" fill="var(--muted)">Spent so far</text><text x="70" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">'+inr(all)+'</text>';
+  var leg=Object.keys(C).map(function(k){return '<li data-c="'+k+'" class="'+(sel===k?'on':'')+'"><span><i class="dot" style="background:'+C[k]+'"></i>'+k+'</span><span>'+Math.round(t[k]/all*100)+'%</span></li>'}).join('');
+  var rows=X.filter(function(e){return !sel||e.c===sel}).slice().reverse().map(function(e){return '<li><span>'+e.n+' <small style="color:var(--muted)">'+e.c+'</small></span><b>'+inr(e.a)+'</b></li>'}).join('');
+  var mx=Math.max.apply(null,WK.concat([all/1.9])),w=WK.concat([Math.round(all-sum(WK.reduce(function(o,v,i){o[i]=v;return o},{})))]);
+  var cur=Math.max(all-WK.reduce(function(a,b){return a+b},0),0);
+  var bars=WK.concat([cur]).map(function(v,i){return '<div style="height:'+Math.max(v/mx*100,4)+'%'+(i==4?';background:var(--gold)':'')+'" title="'+inr(v)+'"><span>'+(i<4?'W'+(i+1):'Now')+'</span></div>'}).join('');
+  return '<div class="donut"><svg viewBox="0 0 140 140" role="img" aria-label="Spending distribution by category">'+seg+cen+'</svg><ul class="leg">'+leg+'</ul></div>'
+   +'<h3 style="margin:16px 0 0;font-size:1rem">Am I on track? Weekly spend</h3><div class="bars wk">'+bars+'</div>'
+   +'<h3 style="margin:6px 0 0;font-size:1rem">'+(sel?sel+' transactions':'Recent transactions')+(sel?' <button id="clr" style="font:inherit;font-size:.8rem;border:1px solid var(--ink);background:none;color:var(--ink);border-radius:99px;cursor:pointer">Clear filter</button>':'')+'</h3><ul class="list">'+rows+'</ul>';
+}
+function budgets(){var t=tot();return Object.keys(B).map(function(k){var p=t[k]/B[k],col=p>1?'var(--bad)':p>.85?'var(--gold)':'var(--good)';
+  return '<div class="bar"><div class="top"><span>'+k+'</span><span>'+inr(t[k])+' of '+inr(B[k])+'</span></div><div class="track"><div class="fill" style="width:'+Math.min(p*100,100)+'%;background:'+col+'"></div></div></div>'}).join('')+'<p class="hint">Limits are suggested from three months of past spending. Bars turn gold at 85%.</p>'}
+function insights(){var t=tot(),all=sum(t),day=18,proj=all/day*30,out=[];
+  var top=Object.keys(t).filter(function(k){return k!=='Rent'}).sort(function(a,b){return t[b]-t[a]})[0];
+  out.push('<div class="ins"><b>Month-end forecast: '+inr(proj)+'</b>At today’s pace you will spend '+inr(proj)+' by the 30th, based on '+day+' days of data. Rent is already included.</div>');
+  Object.keys(B).forEach(function(k){var p=t[k]/B[k];if(p>1)out.push('<div class="ins warn"><b>'+k+' is '+inr(t[k]-B[k])+' over budget</b>That is '+Math.round(p*100)+'% of your limit with 12 days left. Move '+inr(Math.min(t[k]-B[k],1500))+' from a category with room, or raise the limit.</div>');else if(p>.85)out.push('<div class="ins"><b>'+k+' is at '+Math.round(p*100)+'%</b>You have '+inr(B[k]-t[k])+' left for the rest of the month.</div>')});
+  out.push('<div class="ins ok"><b>Biggest flexible category: '+top+'</b>'+top+' is '+Math.round(t[top]/(all-t.Rent)*100)+'% of non-rent spending. Tap it in Overview to see the transactions behind this.</div>');
+  return pace()+out.slice(0,3).join('')+'<p class="hint">Insights are generated from your data by simple rules in this prototype.</p>'}
+var chat=[];
+function ans(q){var s=q.toLowerCase(),t=tot(),all=sum(t),syn={Food:/food|eat|swiggy|zomato|dining|grocer/,Transport:/transport|travel|uber|cab|metro|commute/,Shopping:/shop|amazon|clothes/,Fun:/fun|movie|entertain|subscri/,Health:/health|pharm|medic/,Rent:/rent/},cat=Object.keys(syn).filter(function(k){return syn[k].test(s)})[0],n=(s.match(/(\d[\d,]*)/)||[])[1];n=n?+n.replace(/,/g,''):0;
+ function top(k){return X.filter(function(e){return !k||e.c===k}).sort(function(a,b){return b.a-a.a}).slice(0,3).map(function(e){return e.n+' '+inr(e.a)}).join(', ')}
+ if(/afford|can i (buy|spend)/.test(s)&&n){var k=cat||'Shopping',left=B[k]-t[k];return left>=n?'<b>Yes, with room to spare.</b>You have '+inr(left)+' left in '+k+'. After '+inr(n)+', '+inr(left-n)+' remains for the last 12 days.':'<b>Not without a trade-off.</b>'+k+' has '+inr(Math.max(left,0))+' left, so this puts you '+inr(n-Math.max(left,0))+' over. Move money from another category or wait until next month.'}
+ if(/forecast|month.?end|project/.test(s)){var p=all/18*30;return '<b>'+inr(p)+' by the 30th.</b>That is '+(p>sum(B)?inr(p-sum(B))+' over':inr(sum(B)-p)+' under')+' your total budget of '+inr(sum(B))+'.'}
+ if(/save|cut|reduce|overspend/.test(s)){var o=Object.keys(B).filter(function(k){return k!=='Rent'}).sort(function(a,b){return t[b]/B[b]-t[a]/B[a]})[0];return '<b>Start with '+o+'.</b>It is at '+Math.round(t[o]/B[o]*100)+'% of budget. Largest items there: '+top(o)+'. Trimming 20% saves about '+inr(t[o]*.2)+' a month.'}
+ if(cat){var l=B[cat]-t[cat];return '<b>'+inr(t[cat])+' on '+cat+'.</b>'+Math.round(t[cat]/all*100)+'% of all spending, '+(l>=0?inr(l)+' left in budget':inr(-l)+' over budget')+'. Largest: '+top(cat)+'.'}
+ if(/biggest|largest|most/.test(s))return '<b>Largest expenses</b>'+top();
+ return '<b>Ask about your spending.</b>Try a category, “biggest expense”, “forecast”, or “can I afford ₹3000 on shopping?”'}
+function askView(){var m=chat.map(function(c){return '<div style="text-align:right;margin:8px 0"><span style="background:var(--ink);color:var(--paper);padding:6px 12px;border-radius:14px 14px 2px 14px;display:inline-block">'+c.q.replace(/</g,'&lt;')+'</span></div><div class="ins">'+c.a+'</div>'}).join('');
+ return '<div class="chips">'+['Biggest expense','Forecast','How much on food?','Can I afford ₹3000 on shopping?','Where can I save?'].map(function(x){return '<button data-q="'+x+'">'+x+'</button>'}).join('')+'</div><div style="max-height:230px;overflow:auto">'+(m||'<p class="hint">Ask in plain words. Every answer comes from your transactions.</p>')+'</div><div class="add" style="margin-top:10px"><input id="qi" placeholder="Ask about your money" aria-label="Ask Tally"><button class="go" id="askb" type="button" style="grid-column:auto;padding:9px 14px">Ask</button></div>'}
+function send(q){if(!q.trim())return;chat.push({q:q,a:ans(q)});render();var i=document.getElementById('qi');if(i)i.focus()}
+V.addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(b)send(b.dataset.q);if(e.target.id==='askb')send(document.getElementById('qi').value)});
+V.addEventListener('keydown',function(e){if(e.target.id==='qi'&&e.key==='Enter')send(e.target.value)});
+function pace(){var t=tot(),all=sum(t),fl=all-t.Rent,bud=sum(B),W=300,Hh=110,mx=Math.max(bud,all/18*30)*1.05;
+ function pt(d,v){return (d/30*W).toFixed(1)+','+(Hh-v/mx*Hh).toFixed(1)}
+ var a=[],p=[],d;for(d=1;d<=18;d++)a.push(pt(d,t.Rent+fl*Math.pow(d/18,1.1)));for(d=18;d<=30;d++)p.push(pt(d,t.Rent+fl*(d/18)));
+ var by=(Hh-bud/mx*Hh).toFixed(1);
+ return '<h3 style="font-size:1rem;margin:0 0 4px">Spend pace vs budget</h3><svg viewBox="0 0 300 130" style="width:100%;overflow:visible" role="img" aria-label="Cumulative spend compared with budget"><line x1="0" y1="'+by+'" x2="300" y2="'+by+'" stroke="var(--muted)" stroke-dasharray="4 4"/><text x="2" y="'+(by-4)+'" font-size="9" fill="var(--muted)">Budget '+inr(bud)+'</text><polyline points="'+p.join(' ')+'" fill="none" stroke="'+(all/18*30>bud?'var(--bad)':'var(--good)')+'" stroke-width="2.5" stroke-dasharray="5 4"/><polyline points="'+a.join(' ')+'" fill="none" stroke="var(--blue)" stroke-width="3"/><text x="0" y="126" font-size="9" fill="var(--muted)">Day 1</text><text x="300" y="126" font-size="9" text-anchor="end" fill="var(--muted)">Day 30</text></svg><p class="hint">Solid is spent so far. Dashed is where you land at this pace.</p>'}
+function render(){V.innerHTML=tab==='overview'?overview():tab==='budgets'?budgets():tab==='ask'?askView():insights();
+  V.querySelectorAll('[data-c]').forEach(function(el){var f=function(){sel=sel===el.dataset.c?null:el.dataset.c;render()};el.addEventListener('click',f);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+  var c=document.getElementById('clr');if(c)c.onclick=function(){sel=null;render()}}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});render()}});
+document.getElementById('addb').onclick=function(){
+  var nm=document.getElementById('nm').value.trim(),am=document.getElementById('am').value.trim(),ct=sel_.value;
+  var m=nm.match(/(\d[\d,]*)\s*$/);if(!am&&m){am=m[1].replace(/,/g,'');nm=nm.replace(m[0],'').trim()}
+  if(!nm||!(+am>0)){H.textContent='Enter what you spent on and an amount, for example “Uber 320”.';return}
+  var guessed=false;if(ct==='Auto'){ct='Shopping';guessed=false;var f=Object.keys(KW).filter(function(k){return KW[k].test(nm)})[0];if(f){ct=f;guessed=true}}
+  X.push({n:nm,c:ct,a:+am});H.textContent=(guessed?'Saved to '+ct+' automatically. ':'Saved to '+ct+'. ')+'Wrong? Pick another category and add it again.';
+  document.getElementById('nm').value='';document.getElementById('am').value='';render()};
+document.getElementById('theme').onclick=function(){var r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'};
+render();
+})();
+</script>
+</body>
+</html>
