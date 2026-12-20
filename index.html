@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tally: three real stories behind an AI money manager</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Tally: three real stories behind an AI money manager"><meta property="og:description" content="A 10-page product design case study: Mint’s shutdown, India’s UPI boom and financial literacy, each turned into a user workflow."><meta property="og:image" content="https://saidhanush597.github.io/Tally-/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="claude:search" content="A ten-page product design portfolio for Tally, an AI personal finance manager. Three case studies built on real facts: the Mint shutdown, India’s UPI payment boom and financial literacy. Each pairs a story with a user workflow. Browse with next and previous buttons or arrow keys.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);
+--bg:#E8EFE3;--paper:#F6F9F2;--ink:#14301F;--muted:#4F6656;--line:#C5D3BF;--blue:#2B4BFF;--gold:#F2B134;--bad:#C6381C;--good:#17734F;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A14;--paper:#17261D;--ink:#E5F0E3;--muted:#9DB5A3;--line:#2B4034;--blue:#7C93FF;--bad:#FF7A5C;--good:#5BD6A0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1A14;--paper:#17261D;--ink:#E5F0E3;--muted:#9DB5A3;--line:#2B4034;--blue:#7C93FF;--bad:#FF7A5C;--good:#5BD6A0;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,8vw,6rem);font-weight:800}
+h2{font-size:clamp(1.9rem,4.5vw,3.1rem);font-weight:700;margin-bottom:.5em}
+h3{font-size:1.2rem;font-weight:700;margin-bottom:.3em}
+p{max-width:64ch;margin:0 0 1em}
+a{color:var(--blue)}
+.pg{max-width:1040px;margin:0 auto;padding:48px 20px}
+.pg[hidden]{display:none}
+.lede{font-size:1.25rem;color:var(--muted)}
+.stat{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(3.2rem,11vw,7rem);line-height:.95;letter-spacing:-.04em}
+.cols{display:grid;gap:28px}
+@media(min-width:780px){.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:5fr 7fr}}
+.tag{display:inline-block;border-radius:99px;padding:1px 12px;font-size:.85rem;font-weight:600;margin-bottom:10px}
+.fact{background:var(--ink);color:var(--paper)}
+.mine{background:var(--gold);color:#14301F}
+.note{border-left:4px solid var(--gold);padding-left:16px;color:var(--muted);margin:0 0 1em}
+.flow{list-style:none;margin:20px 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));counter-reset:s}
+.flow li{counter-increment:s;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;background:var(--paper);font-size:.95rem;line-height:1.4}
+.flow li::before{content:counter(s);display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.6rem;color:var(--blue);margin-bottom:2px}
+.flow b{display:block;margin-bottom:2px}
+.tl{border-left:3px solid var(--ink);margin:18px 0;padding-left:20px}
+.tl div{margin-bottom:14px;position:relative}
+.tl div::before{content:"";position:absolute;left:-29px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}
+.tl b{display:block}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:'Bricolage Grotesque',sans-serif}
+.src{font-size:.88rem;color:var(--muted)}.src li{margin-bottom:4px}
+nav.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:2px solid var(--ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;z-index:10}
+nav.bar button{font:inherit;font-weight:700;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:99px;padding:8px 18px;cursor:pointer}
+nav.bar button:disabled{opacity:.3;cursor:default}
+nav.bar button.alt{background:transparent;color:var(--ink)}
+#lab{flex:1;text-align:center;font-weight:600;font-size:.92rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;background:var(--blue);transition:width .3s;z-index:11}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+
+<main>
+<section class="pg" id="cover" data-t="Cover">
+  <h1>Three real stories behind Tally, an AI money manager.</h1>
+  <p class="lede" style="margin-top:24px">A product design case study. Each story starts with a verifiable fact about how people handle money, then turns it into a workflow I designed.</p>
+  <div class="cols c3" style="margin-top:36px">
+    <div><h3>1. Mint closes</h3><p>What happens when a free budgeting app disappears.</p></div>
+    <div><h3>2. UPI everywhere</h3><p>Money moves in taps too small to remember.</p></div>
+    <div><h3>3. Knowing vs doing</h3><p>Why understanding money isn’t the same as managing it.</p></div>
+  </div>
+  <p class="note">Use the buttons below or the arrow keys. Ten pages.</p>
+</section>
+
+<section class="pg" id="brief" data-t="Brief and method" hidden>
+  <h2>The brief</h2>
+  <p class="lede">Design a personal finance manager for first-time earners in India that covers expense tracking, budgeting, AI insights and clear visualization of where money goes.</p>
+  <div class="cols c2">
+    <div><h3>How I worked</h3><p>I looked for real events that expose a failure in the category, wrote each one as a short story, then mapped the user’s workflow step by step and designed against it.</p></div>
+    <div><h3>How to read the labels</h3><p><span class="tag fact">Fact</span> Sourced from public reporting or official data. Sources are on the last page.<br><span class="tag mine">My design</span> A decision or proposal of mine. These are not measured results.</p></div>
+  </div>
+  <ul class="flow">
+    <li><b>Find the event</b>A real moment that shows a gap.</li>
+    <li><b>Tell the story</b>What the user lived through.</li>
+    <li><b>Map the workflow</b>Every step, friction included.</li>
+    <li><b>Design the answer</b>One feature per gap.</li>
+  </ul>
+</section>
+
+<section class="pg" id="mint-story" data-t="Case 1 story: Mint closes" hidden>
+  <span class="tag fact">Case 1 · Story</span>
+  <h2>A free app with millions of users, gone on someone else’s schedule</h2>
+  <div class="cols split">
+    <div><div class="stat">3.6M</div><p>active Mint users in 2021, as reported by Bloomberg.</p></div>
+    <div>
+      <p>Intuit bought Mint in 2009 for $170 million. On 31 October 2023 it announced the app would close and users would move to Credit Karma. The first date was 1 January 2024, later moved to 23 March 2024.</p>
+      <div class="tl">
+        <div><b>31 Oct 2023</b>Closure announced. Users are told to switch to Credit Karma.</div>
+        <div><b>Dec 2023</b>Deadline pushed back from 1 January to late March.</div>
+        <div><b>23 Mar 2024</b>Mint goes offline.</div>
+      </div>
+    </div>
+  </div>
+  <p><span class="tag fact">Fact</span> Intuit’s own support page said Credit Karma did not offer monthly and category budgets. Users could move up to three years of transactions, or download or delete their data.</p>
+  <p class="note">My read: the loss wasn’t an app. It was years of categorized history and a budget structure that people had built by hand.</p>
+</section>
+
+<section class="pg" id="mint-flow" data-t="Case 1 workflow" hidden>
+  <span class="tag mine">Case 1 · Workflow</span>
+  <h2>What a Mint user had to do, and how Tally changes it</h2>
+  <h3>Before: the forced migration</h3>
+  <ul class="flow">
+    <li><b>Read the notice</b>Email or in-app banner, with a date that later moved.</li>
+    <li><b>Choose</b>Move to Credit Karma, export, or leave.</li>
+    <li><b>Lose budgets</b>Category limits don’t carry over.</li>
+    <li><b>Rebuild</b>Re-enter limits and re-learn categories.</li>
+    <li><b>Re-trust</b>Pick a new app and hope it lasts.</li>
+  </ul>
+  <h3>After: designed into Tally</h3>
+  <div class="cols c2">
+    <div><p><b>Export at any time.</b> One tap produces a CSV of transactions and a file of budgets and category rules. Nothing is held back.</p><p><b>Budgets as portable rules.</b> Limits and categories are stored as plain data, so they can move between tools.</p></div>
+    <div><p><b>A 90-day wind-down promise.</b> If Tally ever closes, users get notice in the app and a guaranteed export window.</p><p><b>Honest pricing.</b> People pay for the product, so its incentives stay with them rather than with an advertiser.</p></div>
+  </div>
+</section>
+
+<section class="pg" id="upi-story" data-t="Case 2 story: UPI" hidden>
+  <span class="tag fact">Case 2 · Story</span>
+  <h2>Money now moves in taps too small to remember</h2>
+  <div class="cols split">
+    <div><div class="stat">24.72B</div><p>UPI payments in November 2026, worth ₹31.13 lakh crore, up 21% in volume on a year earlier.</p></div>
+    <div>
+      <p>NPCI data released on 1 December shows about 824 million UPI payments a day. Dividing value by volume gives an average payment of roughly ₹1,259.</p>
+      <p>RBI’s payment systems report for the first half of 2026 found UPI carried 86.7% of payment transactions by volume but only 9.6% by value. In other words, it is the way people pay for everyday things.</p>
+      <p>In October 2026, PhonePe and Google Pay together handled over 77% of UPI volume.</p>
+    </div>
+  </div>
+  <p class="note">My read: a person might make six or seven small payments in a day and recall none of them at month end. The data exists, but nobody has told the user what it adds up to.</p>
+</section>
+
+<section class="pg" id="upi-flow" data-t="Case 2 workflow" hidden>
+  <span class="tag mine">Case 2 · Workflow</span>
+  <h2>From a tap to a budget bar, with almost no typing</h2>
+  <ul class="flow">
+    <li><b>Pay</b>The user pays in any UPI app.</li>
+    <li><b>Notice</b>A bank SMS or notification arrives.</li>
+    <li><b>Read</b>Tally pulls out amount, payee and time on the device.</li>
+    <li><b>Categorize</b>Known merchants by rule, others by model. Below 80% confidence it asks.</li>
+    <li><b>Confirm</b>One tap in an evening review, or ignore it.</li>
+    <li><b>Update</b>Donut, budget bars and pace line refresh.</li>
+  </ul>
+  <div class="cols c2">
+    <div><h3>Design choice: batch, don’t interrupt</h3><p>Tally doesn’t ping after every payment. It offers one evening review: “6 payments to check.” Corrections teach it that merchant for next time.</p></div>
+    <div><h3>Design choice: show the sum of small things</h3><p>An insight such as “14 payments under ₹200 added up to ₹1,900 this week” makes small spending visible without scolding.</p></div>
+  </div>
+  <p class="src">The ₹200 figure is an illustrative example of the insight format, not a statistic.</p>
+</section>
+
+<section class="pg" id="literacy-story" data-t="Case 3 story: knowing vs doing" hidden>
+  <span class="tag fact">Case 3 · Story</span>
+  <h2>Knowing about money isn’t the same as managing it</h2>
+  <div class="cols split">
+    <div><div class="stat">24%</div><p>of Indian adults were found financially literate in the S&amp;P Global Financial Literacy Survey, which tested numeracy, risk diversification, inflation and compound interest.</p></div>
+    <div>
+      <p>That survey is older, with fieldwork around 2014, but it is still widely cited in 2026 reports on financial skills in India.</p>
+      <p>A more recent survey reported in Business Standard in 2024 looked at affluent and high-net-worth Indians. About 40% of them lacked a sufficient emergency fund, even though 63% said they had clear financial goals.</p>
+    </div>
+  </div>
+  <p class="note">My read: lessons don’t fix this. People with goals still skip the basic habit. A new user needs to see their own numbers working, not a course on compound interest.</p>
+  <p class="src">The 40% and 63% figures describe a survey of affluent respondents. They aren’t figures for all Indians.</p>
+</section>
+
+<section class="pg" id="literacy-flow" data-t="Case 3 workflow" hidden>
+  <span class="tag mine">Case 3 · Workflow</span>
+  <h2>A first budget in five minutes, taught with the user’s own data</h2>
+  <ul class="flow">
+    <li><b>Start</b>Import recent SMS, or begin with a few manual entries.</li>
+    <li><b>See</b>The last 90 days appear as a spending donut.</li>
+    <li><b>Accept</b>Budget limits are suggested from that history. Edit or accept.</li>
+    <li><b>Choose one goal</b>For example, an emergency fund worth one month of spending.</li>
+    <li><b>Learn</b>The first insight explains one idea using the user’s own money.</li>
+  </ul>
+  <div class="cols c2">
+    <div><h3>Teach inside the numbers</h3><p>If the user carries a card balance, “interest compounds” is shown as their own next-month figure, not a definition.</p></div>
+    <div><h3>One goal, not a plan</h3><p>An emergency fund of one month comes first, because it is a single clear target and builds the habit the surveys say is missing.</p></div>
+  </div>
+</section>
+
+<section class="pg" id="lessons" data-t="What the stories add up to" hidden>
+  <h2>Three stories, three design commitments</h2>
+  <div class="tbl"><table>
+    <tr><th>Story</th><th>What the facts show</th><th>What Tally does</th></tr>
+    <tr><td>Mint closes</td><td>People lose history and budgets when a free app ends.</td><td>Portable data, one-tap export and a 90-day wind-down promise.</td></tr>
+    <tr><td>UPI everywhere</td><td>Most payments are frequent and small, and are forgotten fast.</td><td>Automatic capture, evening review and “small things add up” insights.</td></tr>
+    <tr><td>Knowing vs doing</td><td>Understanding and habits are different problems.</td><td>Five-minute first budget, one goal and teaching through the user’s own numbers.</td></tr>
+  </table></div>
+  <p style="margin-top:24px">Together these give Tally’s core loop: capture without effort, show where money goes, plan from real history, and explain in plain words. The interactive prototype of that loop is linked on the last page.</p>
+</section>
+
+<section class="pg" id="launch" data-t="Distribution, next steps, sources" hidden>
+  <span class="tag mine">Distribution</span>
+  <h2>How Tally reaches people, and what comes next</h2>
+  <div class="tbl"><table>
+    <tr><th>Channel</th><th>Why</th></tr>
+    <tr><td>First salary cohorts</td><td>New earners form habits in their first months, and “first budget in five minutes” fits them.</td></tr>
+    <tr><td>Shareable monthly recap</td><td>A clean spending ring with amounts hidden by default is easy to share.</td></tr>
+    <tr><td>Creator partnerships</td><td>Money creators can attach importable budget templates to a link.</td></tr>
+  </table></div>
+  <p style="margin-top:18px"><b>Next:</b> test the evening review with real users, measure how often auto-categories are corrected, and track weekly users who open an insight. Targets and results here are proposals, not measured outcomes.</p>
+  <p><a href="prototype.html" >Open the interactive Tally prototype</a></p>
+  <h3 style="margin-top:28px">Sources</h3>
+  <ul class="src">
+    <li>UPI, Nov 2026: <a href="https://www.business-standard.com/finance/news/upi-volume-grows-21-in-november-value-rises-18-to-rs-31-13-trillion-126120100279_1.html" target="_blank" rel="noopener">Business Standard</a>, <a href="https://www.businesstoday.in/latest/trends/photo/upi-in-november-about-9500-payments-every-second-and-a-record-824-million-a-day-570538-2026-12-01" target="_blank" rel="noopener">Business Today</a> (average payment, RBI share of volume and value), <a href="https://inc42.com/buzz/upi-transactions-fall-2-9-mom-to-24-72-bn-in-november/" target="_blank" rel="noopener">Inc42</a> (app share).</li>
+    <li>Mint: <a href="https://www.engadget.com/intuit-is-closing-down-mint-its-popular-free-budget-tracking-app-054145229.html" target="_blank" rel="noopener">Engadget</a>, <a href="https://www.cnbc.com/select/mint-app-shutting-down-what-users-should-do/" target="_blank" rel="noopener">CNBC Select</a>, <a href="https://www.bloomberg.com/news/articles/2023-11-01/intuit-winds-down-personal-finance-app-mint-shifts-users-to-credit-karma" target="_blank" rel="noopener">Bloomberg</a>.</li>
+    <li>Financial literacy: <a href="https://unctad.org/node/37927" target="_blank" rel="noopener">UNCTAD (S&amp;P survey)</a>, <a href="https://www.business-standard.com/amp/finance/personal-finance/only-38-indians-debt-free-40-lack-emergency-fund-what-a-survey-reveals-124072601107_1.html" target="_blank" rel="noopener">Business Standard, 2024</a>.</li>
+  </ul>
+</section>
+</main>
+
+<nav class="bar" aria-label="Page navigation">
+  <button id="prev" type="button">Back</button>
+  <span id="lab" aria-live="polite"></span>
+  <button class="alt" id="theme" type="button">Theme</button>
+  <button id="next" type="button">Next</button>
+</nav>
+
+<script>
+(function(){
+var P=Array.prototype.slice.call(document.querySelectorAll('.pg')),cur=0;
+var lab=document.getElementById('lab'),pv=document.getElementById('prev'),nx=document.getElementById('next'),pr=document.getElementById('prog');
+function go(n,keep){n=Math.max(0,Math.min(P.length-1,n));cur=n;
+  P.forEach(function(p,k){p.hidden=k!==n});
+  lab.textContent=(n+1)+' of '+P.length+': '+P[n].dataset.t;
+  pr.style.width=((n+1)/P.length*100)+'%';pv.disabled=n===0;nx.disabled=n===P.length-1;
+  if(!keep){try{history.replaceState(null,'','#'+P[n].id)}catch(e){}}
+  window.scrollTo(0,0)}
+function fromHash(){var h=location.hash.slice(1),k=P.findIndex(function(p){return p.id===h});go(k<0?0:k,true)}
+pv.onclick=function(){go(cur-1)};nx.onclick=function(){go(cur+1)};
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+window.addEventListener('hashchange',fromHash);
+document.getElementById('theme').onclick=function(){var r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'};
+fromHash();
+})();
+</script>
+</body>
+</html>
