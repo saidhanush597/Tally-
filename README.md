@@ -2,7 +2,6 @@
 
 A product design case study for first-time earners in India. Tally covers expense tracking, budgeting, AI insights and spending visualization. The design starts from three real events, each told as a story and turned into a user workflow.
 
-**Live case study:** https://YOUR-USERNAME.github.io/tally-portfolio/
 **Interactive prototype:** [prototype.html](prototype.html) (expense tracking, spending donut, budgets, pace chart and an “Ask Tally” question box, all running on sample data)
 **LinkedIn carousel:** [assets/tally-linkedin-carousel.pdf](assets/tally-linkedin-carousel.pdf)
 
